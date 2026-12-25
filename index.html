@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#260b18">
+  <meta name="description" content="Un regalo de Navidad hecho con todo mi amor.">
+  <title>Una Navidad para nosotros ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <canvas id="effects" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="bulb-garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <section class="welcome screen" id="welcome">
+    <div class="welcome-inner">
+      <div class="eyebrow"><span>✦</span> UNA NAVIDAD MUY ESPECIAL <span>✦</span></div>
+      <div class="hero-star">✧</div>
+      <p class="script hero-kicker">Para la persona que hace brillar mis días</p>
+      <h1>Esta Navidad tengo<br><em>algo muy especial</em><br>preparado para ti...</h1>
+      <p class="welcome-copy">No es algo que puedas envolver con papel de regalo. Es un pedacito de mi corazón, preparado solamente para ti.</p>
+      <button class="gold-button" id="openExperience" type="button" onclick="openGiftExperience()">Abrir mi regalo <span>♥</span></button>
+      <div class="welcome-bottom">HECHO CON AMOR, SOLO PARA TI <span>♡</span></div>
+    </div>
+    <div class="welcome-decor decor-left">❄</div><div class="welcome-decor decor-right">✧</div>
+  </section>
+
+  <main id="mainContent" class="hidden">
+    <header class="site-header">
+      <a class="brand" href="#top">M &amp; T <span>♡</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <nav id="mainNav">
+        <a href="#letter">Mi carta</a><a href="#memories">Recuerdos</a><a href="#counter">Nuestro tiempo</a><a href="#gifts">Regalitos</a><a href="#tree">Arbolito</a><a href="#reasons">100 razones</a>
+      </nav>
+    </header>
+
+    <section class="intro section-wrap" id="top">
+      <div class="section-tag">25 DE DICIEMBRE · UN REGALO PARA TI</div>
+      <h2>La magia de la Navidad<br><span>tiene tu nombre.</span></h2>
+      <p>Hay luces que decoran diciembre y hay personas que iluminan la vida entera. Tú eres mi luz favorita.</p>
+      <div class="ornament-line">✦ <span>❦</span> ✦</div>
+      <a class="scroll-cue" href="#letter">DESCUBRE TU REGALO <span>↓</span></a>
+    </section>
+
+    <section class="section-wrap letter-section" id="letter">
+      <div class="section-heading"><span class="section-tag">UNAS PALABRAS DESDE MI CORAZÓN</span><h2>Una carta <em>para ti</em></h2><p>Hay cosas que merecen leerse despacito...</p></div>
+      <button class="envelope" id="envelope" aria-label="Abrir la carta de amor">
+        <span class="envelope-flap"></span><span class="envelope-heart">♥</span><span class="envelope-label">Para mi persona favorita</span>
+      </button>
+      <article class="letter-paper hidden" id="letterPaper">
+        <div class="letter-top">PARA TI, MI AMOR <span>♡</span></div>
+        <p class="script letter-greeting">Mi niña hermosa,</p>
+        <div id="letterText" class="letter-text"></div>
+        <p class="script letter-sign">Con todo mi amor, siempre. <span>♥</span></p>
+      </article>
+      <p class="hint" id="envelopeHint">Toca el sobre para descubrir lo que mi corazón quiere decirte.</p>
+    </section>
+
+    <section class="section-wrap memories-section" id="memories">
+      <div class="section-heading"><span class="section-tag">PEQUEÑOS INSTANTES, GRANDES TESOROS</span><h2>Nuestros <em>recuerdos</em></h2><p>Si pudiera guardar la felicidad en fotografías, tendría una colección infinita de nosotros.</p></div>
+      <div class="memory-grid" id="memoryGrid">
+        <button class="memory-card" data-caption="Un momento que quiero guardar para siempre." data-src="assets/photos/recuerdo-1.jpg"><img src="assets/photos/recuerdo-1.jpg" alt="Añade aquí una fotografía especial" onerror="this.src='https://images.unsplash.com/photo-151 couple?auto=format&fit=crop&w=800&q=80'.replace('151 couple','1511895426328-dc8714191300')"><span class="photo-number">01</span><span class="memory-caption">Un instante contigo</span></button>
+        <button class="memory-card" data-caption="Contigo, hasta los días normales se vuelven especiales." data-src="assets/photos/recuerdo-2.jpg"><img src="assets/photos/recuerdo-2.jpg" alt="Añade aquí otra fotografía" onerror="this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80'"><span class="photo-number">02</span><span class="memory-caption">Mi lugar favorito</span></button>
+        <button class="memory-card" data-caption="Ojalá repetir este momento una y mil veces." data-src="assets/photos/recuerdo-3.jpg"><img src="assets/photos/recuerdo-3.jpg" alt="Añade aquí otra fotografía" onerror="this.src='https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80'"><span class="photo-number">03</span><span class="memory-caption">Un recuerdo bonito</span></button>
+      </div>
+      <p class="hint">Reemplaza las imágenes de ejemplo por tus fotos; los nombres están indicados en la guía.</p>
+    </section>
+
+    <section class="counter-section" id="counter">
+      <div class="section-wrap counter-inner">
+        <span class="section-tag">CADA SEGUNDO CUENTA</span><h2>Desde que comenzó <em>nuestro nosotros</em></h2>
+        <p class="counter-subtitle">Y todavía me emociona pensar en todo lo que nos queda por vivir.</p>
+        <div class="counter-grid">
+          <div><strong id="months">0</strong><span>MESES</span></div><div><strong id="days">0</strong><span>DÍAS</span></div><div><strong id="hours">00</strong><span>HORAS</span></div><div><strong id="minutes">00</strong><span>MINUTOS</span></div><div><strong id="seconds">00</strong><span>SEGUNDOS</span></div>
+        </div>
+        <p class="counter-foot">Mi parte favorita de la historia es que todavía la estamos escribiendo. ♡</p>
+      </div>
+    </section>
+
+    <section class="section-wrap gifts-section" id="gifts">
+      <div class="section-heading"><span class="section-tag">CINCO DETALLES PARA TI</span><h2>Abre tus <em>regalitos</em></h2><p>Cada cajita guarda algo que quería decirte.</p></div>
+      <div class="gift-grid">
+        <button class="gift-card" data-gift="0"><span class="gift-box gift-red"><i></i></span><b>Unas palabras</b><small>Una carta especial</small></button>
+        <button class="gift-card" data-gift="1"><span class="gift-box gift-gold"><i></i></span><b>Mis razones</b><small>Por qué te amo</small></button>
+        <button class="gift-card" data-gift="2"><span class="gift-box gift-rose"><i></i></span><b>Un secreto</b><small>Solo para ti</small></button>
+        <button class="gift-card" data-gift="3"><span class="gift-box gift-green"><i></i></span><b>Una promesa</b><small>Para nuestro futuro</small></button>
+        <button class="gift-card" data-gift="4"><span class="gift-box gift-silver"><i></i></span><b>El último regalo</b><small>Una sorpresa más</small></button>
+      </div>
+    </section>
+
+    <section class="tree-section" id="tree">
+      <div class="section-wrap tree-inner">
+        <span class="section-tag">UN DESEO EN CADA LUZ</span><h2>Nuestro pequeño <em>árbol mágico</em></h2><p>Toca una lucecita y descubre un deseo que guardo para nosotros.</p>
+        <div class="tree-stage">
+          <div class="tree-star">★</div><div class="tree-shape tree-one"></div><div class="tree-shape tree-two"></div><div class="tree-shape tree-three"></div><div class="tree-trunk"></div>
+          <button class="tree-light light-1" data-message="Deseo que nunca nos falten motivos para sonreír juntos." aria-label="Luz del árbol 1"></button>
+          <button class="tree-light light-2" data-message="Deseo abrazarte fuerte en los días buenos y en los difíciles." aria-label="Luz del árbol 2"></button>
+          <button class="tree-light light-3" data-message="Deseo que sigamos eligiéndonos con cariño y paciencia." aria-label="Luz del árbol 3"></button>
+          <button class="tree-light light-4" data-message="Deseo conocer muchos lugares nuevos tomando tu mano." aria-label="Luz del árbol 4"></button>
+          <button class="tree-light light-5" data-message="Deseo que nunca olvides lo valiosa y maravillosa que eres." aria-label="Luz del árbol 5"></button>
+          <button class="tree-light light-6" data-message="Mi deseo más grande es seguir construyendo una historia contigo." aria-label="Luz del árbol 6"></button>
+          <div class="tree-gifts"><span>🎁</span><span>🎁</span><span>🎁</span></div>
+        </div>
+        <div class="tree-message" id="treeMessage">✨ Elige una luz del árbol ✨</div>
+      </div>
+    </section>
+
+    <section class="section-wrap reasons-section" id="reasons">
+      <div class="section-heading"><span class="section-tag">UNA POR CADA LATIDO</span><h2>100 razones <em>por las que te amo</em></h2><p>Y aun así, siento que me faltan palabras para explicarlo.</p></div>
+      <div class="reason-card"><span class="reason-number" id="reasonNumber">01 / 100</span><p id="reasonText">Porque tu sonrisa puede cambiar por completo mi día.</p><button class="outline-button" id="nextReason">Descubrir otra razón <span>✦</span></button></div>
+    </section>
+
+    <section class="music-section">
+      <div class="music-card">
+        <div class="vinyl"><span>♡</span></div><div class="music-info"><span class="section-tag">NUESTRA BANDA SONORA</span><h3>Una canción para nosotros</h3><p>Elige ese MP3 que te recuerda a mí o a nuestra historia.</p><label class="file-label" for="musicFile">Elegir canción MP3</label><input id="musicFile" type="file" accept="audio/mpeg,audio/mp3,audio/*"><audio id="audioPlayer" controls preload="none"></audio></div>
+      </div>
+    </section>
+
+    <section class="final-section section-wrap" id="final">
+      <span class="section-tag">Y TODAVÍA TENGO ALGO MÁS...</span><h2>Tu último <em>regalo</em></h2><p>Guarda un deseo en tu corazón y abre esta última cajita.</p>
+      <button class="final-gift" id="finalGift" aria-label="Abrir la sorpresa final"><span class="final-bow">✦</span><span class="final-box">♡</span></button>
+      <div class="final-message hidden" id="finalMessage">
+        <p class="script">Mi amor,</p>
+        <p>Si pudiera pedir algo esta Navidad, pediría muchos momentos más contigo: conversaciones que se alarguen sin darnos cuenta, abrazos que hagan desaparecer cualquier preocupación, risas inesperadas y recuerdos que algún día miremos con una sonrisa enorme.</p>
+        <p>Gracias por llegar a mi vida, por ser tú y por hacer que tantos días tengan un brillo diferente. Quiero seguir aprendiendo de ti, cuidando lo nuestro y demostrando con pequeños gestos lo importante que eres para mí. No necesito que todo sea perfecto; solo quiero que sigamos construyendo algo bonito, con amor, respeto, confianza y muchas ganas.</p>
+        <p>Que esta Navidad te recuerde cuánto mereces ser querida, cuidada y feliz. Y que nunca dudes de que tienes un lugar inmenso en mi corazón.</p>
+        <p class="script final-quote">“Mi deseo esta Navidad no es encontrar un regalo perfecto, porque el regalo más bonito que me dio la vida fue encontrarte a ti. Te amo muchísimo. ❤️”</p>
+        <div class="signature">PARA SIEMPRE, CON AMOR <span>♥</span></div>
+      </div>
+    </section>
+
+    <footer>Hecho con muchísimo amor, pensando en ti. <span>♡</span><small>FELIZ NAVIDAD, MI VIDA</small></footer>
+  </main>
+
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-backdrop" data-close></div><div class="modal-content"><button class="modal-close" data-close aria-label="Cerrar">×</button><span class="modal-sparkle">✦</span><h3 id="modalTitle">Un regalo para ti</h3><p id="modalText"></p></div></div>
+  <div class="photo-viewer hidden" id="photoViewer"><button id="closePhoto" aria-label="Cerrar fotografía">×</button><img id="largePhoto" src="" alt="Recuerdo ampliado"><p id="photoCaption"></p></div>
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
